@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall Tactics — a turn-based tactics game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #171310;
+    background: radial-gradient(1200px 700px at 50% 30%, #2b2118 0%, #171310 70%); }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  #game { display: block; touch-action: none; border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(232,197,132,.25); cursor: pointer; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="game" width="1280" height="800"
+  aria-label="Bannerfall Tactics: select a unit, move it across the grid, then attack or wait. Tab cycles units, Enter ends the turn."></canvas>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
